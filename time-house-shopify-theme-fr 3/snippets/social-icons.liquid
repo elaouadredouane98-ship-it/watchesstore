@@ -1,0 +1,11 @@
+{% if settings.whatsapp_number != blank %}
+  {% assign wa_digits = settings.whatsapp_number | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' %}
+  <a class="social-link social-wa" href="https://wa.me/{{ wa_digits }}" target="_blank" rel="noopener" aria-label="WhatsApp Time House — {{ settings.whatsapp_number }}">
+    {% render 'icon-whatsapp' %}
+  </a>
+{% endif %}
+{% if settings.instagram_url != blank %}
+  <a class="social-link social-ig" href="{{ settings.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram Time House">
+    {% render 'icon-instagram' %}
+  </a>
+{% endif %}

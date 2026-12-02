@@ -1,0 +1,43 @@
+<div class="ticker" {{ section.shopify_attributes }}>
+  <div class="track">
+    {% for i in (1..2) %}
+      <div class="group">
+        {% if section.blocks.size > 0 %}
+          {% for block in section.blocks %}
+            <span {% if i == 1 %}{{ block.shopify_attributes }}{% endif %}>{{ block.settings.text }}</span><b>•</b>
+          {% endfor %}
+        {% else %}
+          <span>Livraison offerte dans le monde</span><b>•</b><span>Garantie mouvement 5 ans</span><b>•</b><span>Retours sous 30 jours</span><b>•</b><span>Petites séries, pas de production de masse</span><b>•</b>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Bandeau",
+  "tag": "section",
+  "class": "ticker-section",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Élément du bandeau",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Texte", "default": "Livraison offerte dans le monde" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bandeau",
+      "blocks": [
+        { "type": "text", "settings": { "text": "Livraison offerte dans le monde" } },
+        { "type": "text", "settings": { "text": "Garantie mouvement 5 ans" } },
+        { "type": "text", "settings": { "text": "Retours sous 30 jours" } },
+        { "type": "text", "settings": { "text": "Petites séries, pas de production de masse" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,29 @@
+<section class="collection-page" {{ section.shopify_attributes }}>
+  <div class="collection-head">
+    <div>
+      <p class="label">Collection</p>
+      <h1>{{ collection.title }}</h1>
+    </div>
+    {% if collection.description != blank %}<div class="rte">{{ collection.description }}</div>{% endif %}
+  </div>
+  {% paginate collection.products by 12 %}
+    {% if collection.products.size > 0 %}
+      <div class="product-grid">
+        {% for product in collection.products %}
+          {% render 'product-card', product: product, index: forloop.index, total: collection.products_count %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-cart">Cette collection attend sa première montre.</p>
+      <a class="btn" href="{{ routes.all_products_collection_url }}">Explorer toutes les montres <i>↗</i></a>
+    {% endif %}
+    {% if paginate.pages > 1 %}<div class="pagination">{{ paginate | default_pagination }}</div>{% endif %}
+  {% endpaginate %}
+</section>
+{% schema %}
+{
+  "name": "Page collection",
+  "tag": "section",
+  "class": "main-collection-section"
+}
+{% endschema %}

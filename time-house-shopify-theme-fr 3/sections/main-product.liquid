@@ -1,0 +1,50 @@
+<section class="product-page" {{ section.shopify_attributes }}>
+  <div class="product-media">
+    {% if product.featured_image != blank %}
+      {{ product.featured_image | image_url: width: 1600 | image_tag: class: 'product-hero-img', loading: 'eager', widths: '600, 900, 1200, 1600', sizes: '(min-width: 900px) 50vw, 100vw', alt: product.title }}
+    {% else %}
+      <svg class="watch js-watch" viewBox="0 0 400 620" role="img" aria-label="{{ product.title | escape }}"><use href="#bwm-watch"/></svg>
+    {% endif %}
+  </div>
+  <div class="product-info">
+    <a class="product-back" href="{{ routes.all_products_collection_url }}">← Toutes les montres</a>
+    {% if section.settings.show_vendor and product.vendor != blank %}<p class="label">{{ product.vendor }}</p>{% endif %}
+    <h1>{{ product.title }}</h1>
+    <div class="product-price">
+      {% if product.compare_at_price > product.price %}<s>{{ product.compare_at_price | money }}</s>{% endif %}
+      {{ product.price | money }}
+    </div>
+    {% if product.description != blank %}<div class="rte">{{ product.description }}</div>{% endif %}
+    {% form 'product', product, class: 'product-form' %}
+      {% unless product.has_only_default_variant %}
+        <label class="variant-label" for="variant-{{ section.id }}">Édition</label>
+        <select id="variant-{{ section.id }}" name="id">
+          {% for variant in product.variants %}
+            <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }} — {{ variant.price | money }}</option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {% endunless %}
+      <button type="submit" class="btn" {% unless product.available %}disabled{% endunless %}>
+        {% if product.available %}Ajouter au panier{% else %}Épuisé{% endif %} <i>↗</i>
+      </button>
+    {% endform %}
+    <div class="product-meta">
+      <p>{{ section.settings.shipping_text }}</p>
+      <p>{{ section.settings.warranty_text }}</p>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Page produit",
+  "tag": "section",
+  "class": "main-product-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_vendor", "label": "Afficher la marque", "default": true },
+    { "type": "text", "id": "shipping_text", "label": "Ligne livraison", "default": "Livraison offerte dans le monde · droits inclus" },
+    { "type": "text", "id": "warranty_text", "label": "Ligne garantie", "default": "Garantie mouvement 5 ans · retours 30 jours" }
+  ]
+}
+{% endschema %}

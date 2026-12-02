@@ -1,0 +1,34 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Aller au contenu"
+    },
+    "meta": {
+      "tags": "Étiquettes"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Ajouter au panier",
+      "sold_out": "Épuisé"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Votre panier",
+      "empty": "Votre panier est vide",
+      "checkout": "Passer la commande",
+      "update": "Mettre à jour le panier",
+      "subtotal": "Sous-total"
+    }
+  },
+  "layout": {
+    "cart": {
+      "title": "Panier",
+      "count": "{{ count }} article(s)"
+    },
+    "navigation": {
+      "menu": "Menu"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<section class="insta-v2" id="instagram" {{ section.shopify_attributes }}>
+  <div class="insta-head">
+    <div>
+      <p class="label-v2" data-reveal>{{ section.settings.label }}</p>
+      <h2 data-reveal>{{ section.settings.heading }}</h2>
+      <p class="insta-intro" data-reveal>{{ section.settings.intro }}</p>
+    </div>
+    <a class="insta-follow" href="{{ settings.instagram_url | default: 'https://www.instagram.com/timehouse.casa' }}" target="_blank" rel="noopener" data-reveal>
+      {% render 'icon-instagram' %}
+      <span>{{ section.settings.cta_label }} <i>↗</i></span>
+    </a>
+  </div>
+  <div class="insta-grid">
+    {% for block in section.blocks %}
+      <a class="insta-tile" href="{{ block.settings.link | default: settings.instagram_url | default: 'https://www.instagram.com/timehouse.casa' }}" target="_blank" rel="noopener" {{ block.shopify_attributes }}>
+        {% if block.settings.image != blank %}
+          {{ block.settings.image | image_url: width: 900 | image_tag: class: 'insta-img', loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 900px) 25vw, 50vw', alt: block.settings.alt }}
+          <span class="visual-stamp" aria-hidden="true"><img src="{{ 'time-house-logo.png' | asset_url }}" alt="" width="72" height="72" loading="lazy"></span>
+        {% else %}
+          {% render 'watch-visual', variant: block.settings.variant, class: 'insta-watch', label: block.settings.alt %}
+        {% endif %}
+        <span class="insta-tile-overlay" aria-hidden="true"></span>
+        <span class="insta-tile-label">{% render 'icon-instagram' %} <em>{{ block.settings.caption }}</em></span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{"name":"Instagram","tag":"section","class":"insta-v2-section","max_blocks":4,"settings":[{"type":"text","id":"label","label":"Surtitre","default":"Instagram"},{"type":"text","id":"heading","label":"Titre","default":"@timehouse.casa"},{"type":"textarea","id":"intro","label":"Introduction","default":"Coulisses de l'atelier, nouveautés et heures volées. Rejoignez la maison sur Instagram."},{"type":"text","id":"cta_label","label":"Libellé du lien","default":"Suivre sur Instagram"}],"blocks":[{"type":"image","name":"Publication","settings":[{"type":"image_picker","id":"image","label":"Image (facultatif)"},{"type":"select","id":"variant","label":"Ambiance","options":[{"value":"light","label":"Crème"},{"value":"dark","label":"Bleu nuit"},{"value":"rose","label":"Rose"},{"value":"gold","label":"Or"}],"default":"light"},{"type":"url","id":"link","label":"Lien de la publication"},{"type":"text","id":"caption","label":"Légende","default":"Céleste 34"},{"type":"text","id":"alt","label":"Texte alternatif","default":"Une montre Time House"}]}],"presets":[{"name":"Instagram","blocks":[{"type":"image","settings":{"variant":"light","caption":"Céleste 34","alt":"La Céleste 34"}},{"type":"image","settings":{"variant":"dark","caption":"Nocturne 36","alt":"La Nocturne 36"}},{"type":"image","settings":{"variant":"rose","caption":"Aurelia 32","alt":"L'Aurelia 32"}},{"type":"image","settings":{"variant":"gold","caption":"Rouge 34","alt":"La Rouge 34"}}]}]}
+{% endschema %}

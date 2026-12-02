@@ -1,0 +1,35 @@
+<section class="premium-v2" id="collection" {{ section.shopify_attributes }}>
+  <div class="premium-head">
+    <div>
+      <p class="label-v2" data-reveal>{{ section.settings.label }}</p>
+      <h2 data-reveal>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="premium-side" data-reveal>
+      <p>{{ section.settings.intro }}</p>
+      <small>{{ section.settings.note }}</small>
+      {% if section.settings.cta_label != blank %}
+        <a class="link-v2" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">{{ section.settings.cta_label }} <span>↗</span></a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="premium-grid">
+    {% assign col = section.settings.collection %}
+    {% if col == blank %}{% assign col = collections['all'] %}{% endif %}
+    {% if col.products.size > 0 %}
+      {% for product in col.products limit: section.settings.products_to_show %}
+        {% render 'product-card', product: product, index: forloop.index, total: section.settings.products_to_show %}
+      {% endfor %}
+    {% else %}
+      {% assign demo_titles = 'Céleste 34,Nocturne 36,Aurelia 32,Rouge 34' | split: ',' %}
+      {% assign demo_meta = '34 mm / automatique / nacre,36 mm / automatique / minuit,32 mm / automatique / champagne,34 mm / automatique / bordeaux' | split: ',' %}
+      {% assign demo_prices = '1 300 MAD,1 450 MAD,1 690 MAD,1 250 MAD' | split: ',' %}
+      {% for i in (0..3) %}
+        {% render 'placeholder-card', index: forloop.index, total: 4, title: demo_titles[i], meta: demo_meta[i], price: demo_prices[i] %}
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{"name":"Sélection produits","tag":"section","class":"premium-v2-section","settings":[{"type":"collection","id":"collection","label":"Collection"},{"type":"text","id":"label","label":"Surtitre","default":"La sélection"},{"type":"inline_richtext","id":"heading","label":"Titre","default":"Time House <em>Premium.</em>"},{"type":"textarea","id":"intro","label":"Introduction","default":"Quatre pièces, quatre caractères. Livraison offerte et paiement à la livraison partout au Maroc."},{"type":"text","id":"note","label":"Petite note","default":"Édition limitée — 2026"},{"type":"text","id":"cta_label","label":"Libellé du lien","default":"Toute la collection"},{"type":"url","id":"cta_link","label":"Lien"},{"type":"range","id":"products_to_show","label":"Produits à afficher","min":2,"max":8,"step":1,"default":4}],"presets":[{"name":"Sélection produits"}]}
+{% endschema %}

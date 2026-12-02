@@ -1,0 +1,80 @@
+<footer class="footer-v2" id="footer">
+  <div class="footer-v2-top">
+    <div class="footer-brand">
+      <img src="{{ 'time-house-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" width="82" height="82" loading="lazy">
+      <div class="footer-wordmark">{{ section.settings.brand_name }}<small>{{ section.settings.brand_secondary }}</small></div>
+      <p>{{ section.settings.description }}</p>
+      <span class="footer-signature">{{ section.settings.signature }}</span>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h4>Contact</h4>
+      {% assign wa_digits = settings.whatsapp_number | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' %}
+      {% if wa_digits != blank %}
+        <a href="https://wa.me/{{ wa_digits }}" target="_blank" rel="noopener">WhatsApp : {{ settings.whatsapp_number }}</a>
+      {% endif %}
+      {% if section.settings.email != blank %}
+        <a href="mailto:{{ section.settings.email }}">Email : {{ section.settings.email }}</a>
+      {% endif %}
+      <a href="{{ settings.instagram_url | default: 'https://www.instagram.com/timehouse.casa' }}" target="_blank" rel="noopener">Instagram : {{ section.settings.instagram_handle }}</a>
+      <p>{{ section.settings.address }}</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>{{ section.settings.explore_title }}</h4>
+      {% assign explore_menu = linklists[section.settings.explore_menu] %}
+      {% if explore_menu.links.size > 0 %}
+        {% for link in explore_menu.links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="{{ routes.all_products_collection_url }}">La collection</a>
+        <a href="/#maison">La maison</a>
+        <a href="/#promesse">Nos engagements</a>
+        <a href="/pages/contact">Contact</a>
+      {% endif %}
+    </div>
+
+    <div class="footer-col">
+      <h4>{{ section.settings.care_title }}</h4>
+      {% assign care_menu = linklists[section.settings.care_menu] %}
+      {% if care_menu.links.size > 0 %}
+        {% for link in care_menu.links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="/pages/livraison">Livraison &amp; retours</a>
+        <a href="/pages/garantie">Garantie</a>
+        <a href="/pages/entretien">Entretien</a>
+        <a href="/pages/faq">FAQ</a>
+      {% endif %}
+    </div>
+
+    <div class="footer-news">
+      <h4>{{ section.settings.newsletter_title }}</h4>
+      <p>{{ section.settings.newsletter_text }}</p>
+      {% form 'customer', class: 'footer-form' %}
+        {% if form.posted_successfully? %}<p class="footer-form-success" role="status">{{ section.settings.newsletter_success }}</p>{% endif %}
+        {% if form.errors %}<p class="footer-form-error">{{ form.errors | default_errors }}</p>{% endif %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="footer-form-row">
+          <input type="email" name="contact[email]" placeholder="{{ section.settings.newsletter_placeholder }}" aria-label="{{ section.settings.newsletter_placeholder }}" autocomplete="email" required>
+          <button type="submit" aria-label="S'inscrire à la newsletter">↗</button>
+        </div>
+      {% endform %}
+      <small>{{ section.settings.newsletter_note }}</small>
+    </div>
+  </div>
+
+  <div class="footer-v2-bottom">
+    <span>{{ section.settings.copyright }}</span>
+    <span class="footer-made">{{ section.settings.tagline }}</span>
+    <a class="footer-instagram" href="{{ settings.instagram_url | default: 'https://www.instagram.com/timehouse.casa' }}" target="_blank" rel="noopener">
+      {% render 'icon-instagram' %}
+      <span>{{ section.settings.instagram_handle }} — Suivre sur Instagram</span>
+    </a>
+  </div>
+</footer>
+{% schema %}
+{"name":"Pied de page","class":"footer-v2-section","settings":[{"type":"text","id":"brand_name","label":"Nom de la marque","default":"TIME HOUSE"},{"type":"text","id":"brand_secondary","label":"Nom secondaire","default":"WATCHES"},{"type":"textarea","id":"description","label":"Description","default":"Des montres pour les heures qui comptent. Dessinées à Casablanca, portées partout."},{"type":"text","id":"signature","label":"Signature","default":"L'heure est à elle."},{"type":"text","id":"email","label":"Email","default":"contact@timehousewatches.com"},{"type":"text","id":"instagram_handle","label":"Pseudo Instagram","default":"@timehouse.casa"},{"type":"text","id":"address","label":"Adresse","default":"Casablanca — Maroc"},{"type":"text","id":"explore_title","label":"Titre Explorer","default":"Explorer"},{"type":"link_list","id":"explore_menu","label":"Menu Explorer","default":"main-menu"},{"type":"text","id":"care_title","label":"Titre Informations","default":"Informations"},{"type":"link_list","id":"care_menu","label":"Menu Informations","default":"footer"},{"type":"text","id":"newsletter_title","label":"Titre newsletter","default":"La prochaine édition"},{"type":"textarea","id":"newsletter_text","label":"Texte newsletter","default":"Recevez les nouveautés, les notes d'atelier et les prochaines éditions."},{"type":"text","id":"newsletter_placeholder","label":"Placeholder email","default":"Votre adresse email"},{"type":"text","id":"newsletter_success","label":"Message de succès","default":"Merci — vous êtes sur la liste."},{"type":"text","id":"newsletter_note","label":"Note newsletter","default":"Pas de bruit. Seulement les heures qui comptent."},{"type":"text","id":"copyright","label":"Copyright","default":"© 2026 Time House Watches. Tous droits réservés."},{"type":"text","id":"tagline","label":"Signature bas de page","default":"Conçu à Casablanca. Porté partout."}]}
+{% endschema %}

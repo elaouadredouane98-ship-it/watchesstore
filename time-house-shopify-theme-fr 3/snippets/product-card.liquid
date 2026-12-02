@@ -1,0 +1,37 @@
+{%- liquid
+  assign card_product = product
+  assign card_index = index | default: 1
+  assign card_total = total | default: 4
+  assign card_variant = card_product.selected_or_first_available_variant
+-%}
+<article class="card">
+  <div class="stage">
+    <span class="idx">{% if card_index < 10 %}0{% endif %}{{ card_index }} / {% if card_total < 10 %}0{% endif %}{{ card_total }} — {{ card_product.title }}</span>
+    <a class="stage-link" href="{{ card_product.url }}" aria-label="{{ card_product.title | escape }}">
+      {% if card_product.featured_image != blank %}
+        {{ card_product.featured_image | image_url: width: 1000 | image_tag: class: 'product-img', loading: 'lazy', widths: '400, 600, 800, 1000', sizes: '(min-width: 900px) 37vw, 82vw', alt: card_product.title }}
+      {% else %}
+        <svg class="watch" viewBox="0 0 400 620" role="img" aria-label="{{ card_product.title | escape }}"><use href="#bwm-watch"/></svg>
+      {% endif %}
+    </a>
+    {% if card_product.compare_at_price > card_product.price %}
+      {% assign card_discount = card_product.compare_at_price | minus: card_product.price | times: 100 | divided_by: card_product.compare_at_price %}
+      <span class="sale-badge">-{{ card_discount }}%</span>
+    {% endif %}
+    {% if card_product.available %}
+      {% form 'product', card_product, class: 'quick-add' %}
+        <input type="hidden" name="id" value="{{ card_variant.id }}">
+        <button class="add" type="submit" aria-label="Ajouter {{ card_product.title | escape }} au panier">+</button>
+      {% endform %}
+    {% else %}
+      <span class="add-sold" aria-label="Épuisé">×</span>
+    {% endif %}
+  </div>
+  <div class="card-info">
+    <div>
+      <h3><a href="{{ card_product.url }}">{{ card_product.title }}</a></h3>
+      <p>{% if card_product.type != blank %}{{ card_product.type }}{% else %}{{ card_product.vendor }}{% endif %}</p>
+    </div>
+    <span class="price">{% if card_product.compare_at_price > card_product.price %}<s>{{ card_product.compare_at_price | money }}</s> {% endif %}{{ card_product.price | money }}</span>
+  </div>
+</article>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081426">
+  <title>{{ page_title }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif %}</title>
+  {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  {{ content_for_header }}
+  {{ 'time-house.css' | asset_url | stylesheet_tag }}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {{ 'v2.css' | asset_url | stylesheet_tag }}
+</head>
+<body class="{% if template == 'index' %}loading{% else %}loaded{% endif %}">
+  <div class="progress" id="progress"></div>
+  {% if template == 'index' %}
+  <div class="loader" id="loader">
+    <div class="mid"><div class="ring"></div><div class="mark">TIME HOUSE<br><em>WATCHES</em></div></div>
+    <div class="foot"><small>{{ shop.name }}<br>Première édition / {{ 'now' | date: '%Y' }}</small><span class="pct" id="pct">00</span></div>
+  </div>
+  {% endif %}
+  {% section 'header' %}
+  <main id="MainContent" role="main">
+    {{ content_for_layout }}
+  </main>
+  {% section 'footer' %}
+  {% render 'watch-symbol' %}
+  {% assign wa_digits = settings.whatsapp_number | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' %}
+  {% if wa_digits != blank %}
+  <a class="wa-float" href="https://wa.me/{{ wa_digits }}?text=Bonjour%20Time%20House%2C%20je%20souhaite%20des%20informations." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp au {{ settings.whatsapp_number }}">
+    {% render 'icon-whatsapp' %}
+    <span><small>Une question ?</small><strong>{{ settings.whatsapp_number }}</strong></span>
+  </a>
+  {% endif %}
+  {{ 'theme.js' | asset_url | script_tag }}
+</body>
+</html>

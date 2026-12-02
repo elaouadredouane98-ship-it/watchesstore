@@ -1,0 +1,28 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Time House Watches",
+    "theme_version": "2.0.0",
+    "theme_author": "Time House Watches",
+    "theme_documentation_url": "https://timehousewatches.com",
+    "theme_support_url": "https://timehousewatches.com"
+  },
+  {
+    "name": "Contact & réseaux",
+    "settings": [
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "Numéro WhatsApp",
+        "default": "+212 755-859925",
+        "info": "Format international. Utilisé pour le bouton flottant et les icônes du site."
+      },
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Lien Instagram",
+        "default": "https://www.instagram.com/timehouse.casa?gwpx=MWlrNzRpYnVjd3dmcw=="
+      }
+    ]
+  }
+]

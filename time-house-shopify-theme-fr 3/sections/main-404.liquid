@@ -1,0 +1,13 @@
+<section class="main-page" {{ section.shopify_attributes }}>
+  <p class="label">404 / Heure introuvable</p>
+  <h1>Cette heure est introuvable.</h1>
+  <p class="empty-cart">La page que vous cherchez n'est pas au rendez-vous.</p>
+  <a class="btn" href="{{ routes.root_url }}">Retour à l'accueil <i>↗</i></a>
+</section>
+{% schema %}
+{
+  "name": "404",
+  "tag": "section",
+  "class": "main-404-section"
+}
+{% endschema %}

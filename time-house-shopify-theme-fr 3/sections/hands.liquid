@@ -1,0 +1,39 @@
+<section class="hands hands-v2" id="maison" {{ section.shopify_attributes }}>
+  <div class="hands-head">
+    <div>
+      <p class="label-v2 light" data-reveal>{{ section.settings.label }}</p>
+      <h2 data-reveal>{{ section.settings.heading }}</h2>
+      <p class="hands-intro" data-reveal>{{ section.settings.intro }}</p>
+    </div>
+    <div class="hands-side" data-reveal>
+      <span>Time House</span>
+      <small>Casablanca — Maroc</small>
+    </div>
+  </div>
+  <div class="hand-grid">
+    {% for block in section.blocks %}
+      <figure class="hand-card hand-card--{{ forloop.index }}" data-reveal {{ block.shopify_attributes }}>
+        <div class="hand-visual">
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 1400 | image_tag: class: 'hand-img', loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 900px) 50vw, 100vw', alt: block.settings.alt }}
+            <span class="visual-stamp" aria-hidden="true"><img src="{{ 'time-house-logo.png' | asset_url }}" alt="" width="72" height="72" loading="lazy"></span>
+          {% else %}
+            {% if forloop.index == 1 %}
+              {% render 'watch-visual', variant: 'rose', class: 'hand-watch', label: block.settings.alt %}
+            {% else %}
+              {% render 'watch-visual', variant: 'gold', class: 'hand-watch', label: block.settings.alt %}
+            {% endif %}
+          {% endif %}
+        </div>
+        <figcaption>
+          <span>{{ block.settings.eyebrow }}</span>
+          <p>{{ block.settings.title }}</p>
+          <small>{{ block.settings.meta }}</small>
+        </figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{"name":"Portraits / éditorial","tag":"section","class":"hands-v2-section","max_blocks":2,"settings":[{"type":"text","id":"label","label":"Surtitre","default":"L'esprit Time House"},{"type":"inline_richtext","id":"heading","label":"Titre","default":"Elle. <em>Lui.</em>"},{"type":"textarea","id":"intro","label":"Introduction","default":"Une montre ne se termine pas dans un écrin. Elle se termine au poignet, à l'heure où la lumière change."}],"blocks":[{"type":"hand","name":"Portrait","settings":[{"type":"image_picker","id":"image","label":"Image (facultatif)"},{"type":"text","id":"eyebrow","label":"Petit libellé","default":"01 / Elle"},{"type":"text","id":"title","label":"Légende","default":"La Céleste, à 16 h 17."},{"type":"text","id":"meta","label":"Détail","default":"34 mm · or rose · nacre"},{"type":"text","id":"alt","label":"Texte alternatif","default":"La Céleste portée au poignet"}]}],"presets":[{"name":"Portraits / éditorial","blocks":[{"type":"hand","settings":{"eyebrow":"01 / Elle","title":"La Céleste, à 16 h 17.","meta":"34 mm · or rose · nacre","alt":"La Céleste portée au poignet"}},{"type":"hand","settings":{"eyebrow":"02 / Lui","title":"La Nocturne, à 21 h 52.","meta":"40 mm · acier · minuit","alt":"La Nocturne portée au poignet"}}]}]}
+{% endschema %}

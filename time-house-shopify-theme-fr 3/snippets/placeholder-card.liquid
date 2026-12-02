@@ -1,0 +1,10 @@
+<article class="card placeholder-card">
+  <div class="stage">
+    <span class="idx">{% if index < 10 %}0{% endif %}{{ index }} / {% if total < 10 %}0{% endif %}{{ total }} — {{ title }}</span>
+    <svg class="watch" viewBox="0 0 400 620" role="img" aria-label="{{ title }}"><use href="#bwm-watch"/></svg>
+  </div>
+  <div class="card-info">
+    <div><h3>{{ title }}</h3><p>{{ meta }}</p></div>
+    <span class="price">{{ price }}</span>
+  </div>
+</article>

@@ -1,0 +1,39 @@
+<section class="collections-v2" id="collections" {{ section.shopify_attributes }}>
+  <div class="section-head-v2">
+    <div>
+      <p class="label-v2" data-reveal>{{ section.settings.label }}</p>
+      <h2 data-reveal>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="section-head-side" data-reveal>
+      <p>{{ section.settings.intro }}</p>
+      {% if section.settings.cta_label != blank %}
+        <a class="link-v2" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">{{ section.settings.cta_label }} <span>↗</span></a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="collections-grid">
+    {% for block in section.blocks %}
+      <a class="collection-tile collection-tile--{{ block.settings.variant | default: 'light' }}" href="{{ block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+        <span class="collection-tile-media">
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 1400 | image_tag: class: 'collection-tile-img', loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 900px) 50vw, 100vw', alt: block.settings.alt }}
+            <span class="visual-stamp" aria-hidden="true"><img src="{{ 'time-house-logo.png' | asset_url }}" alt="" width="72" height="72" loading="lazy"></span>
+          {% else %}
+            {% render 'watch-visual', variant: block.settings.variant, class: 'tile-watch', label: block.settings.alt %}
+          {% endif %}
+        </span>
+        <span class="collection-tile-shade" aria-hidden="true"></span>
+        <span class="collection-tile-content">
+          <small>{{ block.settings.eyebrow }}</small>
+          <strong>{{ block.settings.title }}</strong>
+          <span class="collection-tile-meta">{{ block.settings.meta }}</span>
+          <span class="collection-tile-cta">{{ block.settings.cta_label }} <i>↗</i></span>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{"name":"Deux collections","tag":"section","class":"collections-v2-section","max_blocks":2,"settings":[{"type":"text","id":"label","label":"Surtitre","default":"La collection"},{"type":"inline_richtext","id":"heading","label":"Titre","default":"Deux écritures. <em>Une même heure.</em>"},{"type":"textarea","id":"intro","label":"Introduction","default":"La Céleste pour elle, la Nocturne pour lui. Des proportions justes, des matières choisies et un mouvement automatique qui traverse les heures."},{"type":"text","id":"cta_label","label":"Libellé du lien","default":"Voir toutes les montres"},{"type":"url","id":"cta_link","label":"Lien"}],"blocks":[{"type":"collection","name":"Collection","settings":[{"type":"image_picker","id":"image","label":"Image (facultatif)"},{"type":"select","id":"variant","label":"Ambiance","options":[{"value":"light","label":"Crème"},{"value":"dark","label":"Bleu nuit"},{"value":"rose","label":"Rose poudré"},{"value":"gold","label":"Or"}],"default":"light"},{"type":"text","id":"eyebrow","label":"Petit libellé","default":"01 / Elle"},{"type":"text","id":"title","label":"Titre","default":"La Céleste"},{"type":"text","id":"meta","label":"Détail","default":"34 mm · or rose · nacre"},{"type":"text","id":"cta_label","label":"Libellé du lien","default":"Découvrir la collection"},{"type":"url","id":"link","label":"Lien"},{"type":"text","id":"alt","label":"Texte alternatif","default":"La Céleste, montre femme Time House"}]}],"presets":[{"name":"Deux collections","blocks":[{"type":"collection","settings":{"variant":"light","eyebrow":"01 / Elle","title":"La Céleste","meta":"34 mm · or rose · nacre","cta_label":"Découvrir la collection","alt":"La Céleste, montre femme Time House"}},{"type":"collection","settings":{"variant":"dark","eyebrow":"02 / Lui","title":"La Nocturne","meta":"40 mm · acier · minuit","cta_label":"Découvrir la collection","alt":"La Nocturne, montre homme Time House"}}]}]}
+{% endschema %}

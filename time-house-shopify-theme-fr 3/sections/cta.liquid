@@ -1,0 +1,35 @@
+<section class="cta" id="contact" {{ section.shopify_attributes }}>
+  <p class="label dark" data-reveal>{{ section.settings.label }}</p>
+  <h2 data-reveal>{{ section.settings.heading }}</h2>
+  <div class="cta-bot">
+    <p data-reveal>{{ section.settings.text }}</p>
+    {% form 'customer', class: 'news' %}
+      <small>{{ section.settings.small }}</small>
+      {% if form.posted_successfully? %}<p class="form-success" role="status">{{ section.settings.success }}</p>{% endif %}
+      {% if form.errors %}<p class="form-error">{{ form.errors | default_errors }}</p>{% endif %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="news-row">
+        <input type="email" name="contact[email]" placeholder="{{ section.settings.placeholder }}" aria-label="{{ section.settings.placeholder }}" autocomplete="email" required>
+        <button type="submit" aria-label="Rejoindre la liste">↗</button>
+      </div>
+    {% endform %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Newsletter / Appel à l'action",
+  "tag": "section",
+  "class": "cta-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Surtitre", "default": "05 / La prochaine édition" },
+    { "type": "inline_richtext", "id": "heading", "label": "Titre", "default": "L'HEURE <em>EST À VOUS.</em>" },
+    { "type": "textarea", "id": "text", "label": "Texte", "default": "Quatre montres. Une première édition. Inscrivez-vous pour accéder en avant-première à la prochaine sortie, aux notes d'atelier et, parfois, à un beau contretemps." },
+    { "type": "text", "id": "small", "label": "Petit libellé", "default": "Accès prioritaire — sans bruit" },
+    { "type": "text", "id": "placeholder", "label": "Placeholder email", "default": "Votre adresse email" },
+    { "type": "text", "id": "success", "label": "Message de succès", "default": "Bienvenue dans la liste de la première édition." }
+  ],
+  "presets": [
+    { "name": "Newsletter / Appel à l'action" }
+  ]
+}
+{% endschema %}

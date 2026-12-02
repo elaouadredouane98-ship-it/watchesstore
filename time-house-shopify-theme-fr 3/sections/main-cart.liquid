@@ -1,0 +1,40 @@
+<section class="cart-page" {{ section.shopify_attributes }}>
+  <h1>Votre panier <span>({{ cart.item_count }})</span></h1>
+  {% if cart.item_count == 0 %}
+    <p class="empty-cart">Votre panier est vide — pour l'instant.</p>
+    <a class="btn" href="{{ routes.all_products_collection_url }}">Explorer la collection <i>↗</i></a>
+  {% else %}
+    <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-form">
+      {% for item in cart.items %}
+        <div class="cart-line">
+          <a class="cart-img-wrap" href="{{ item.url }}">
+            {% if item.image %}{{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: item.product.title }}{% endif %}
+          </a>
+          <div>
+            <h3><a href="{{ item.url }}">{{ item.product.title }}</a></h3>
+            {% unless item.variant.title == 'Default Title' %}<p>{{ item.variant.title }}</p>{% endunless %}
+            {% if item.selling_plan_allocation %}<p>{{ item.selling_plan_allocation.selling_plan.name }}</p>{% endif %}
+          </div>
+          <div class="qty">
+            <label for="qty-{{ forloop.index }}">Qté</label>
+            <input id="qty-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantité">
+          </div>
+          <div class="line-price">{{ item.final_line_price | money }}</div>
+          <a class="remove" href="{{ item.url_to_remove }}">Retirer</a>
+        </div>
+      {% endfor %}
+      <div class="cart-actions">
+        <button type="submit" name="update" class="btn">Mettre à jour le panier <i>↗</i></button>
+        <div class="cart-total"><span>Sous-total</span><strong>{{ cart.total_price | money }}</strong></div>
+      </div>
+      <button type="submit" name="checkout" class="btn checkout-btn">Passer la commande <i>↗</i></button>
+    </form>
+  {% endif %}
+</section>
+{% schema %}
+{
+  "name": "Page panier",
+  "tag": "section",
+  "class": "main-cart-section"
+}
+{% endschema %}

@@ -1,0 +1,162 @@
+<section class="reviews" id="avis" {{ section.shopify_attributes }}>
+  <div class="reviews-head">
+    <div>
+      <p class="label dark" data-reveal>{{ section.settings.label }}</p>
+      <h2 data-reveal>{{ section.settings.heading }}</h2>
+      <p class="reviews-intro" data-reveal>{{ section.settings.intro }}</p>
+    </div>
+    <div class="reviews-score" data-reveal>
+      <strong>{{ section.settings.rating_text }}</strong>
+      <span class="stars" aria-hidden="true">★★★★★</span>
+      <small>Avis vérifiés · clients Time House</small>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    {% for block in section.blocks %}
+      <article class="review-card" data-reveal {{ block.shopify_attributes }}>
+        <div class="review-stars" aria-label="{{ block.settings.rating }} étoiles sur 5">
+          {% for i in (1..5) %}<span class="{% if i <= block.settings.rating %}on{% endif %}">★</span>{% endfor %}
+        </div>
+        <blockquote>“{{ block.settings.quote }}”</blockquote>
+        <div class="review-meta">
+          <strong>{{ block.settings.author }}</strong>
+          <span>{{ block.settings.city }}</span>
+        </div>
+        <p class="review-product">{{ block.settings.product }}</p>
+        <p class="review-point">{{ block.settings.highlight }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Avis clients",
+  "tag": "section",
+  "class": "reviews-section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Surtitre",
+      "default": "04 / Ils portent Time House"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Des heures, <em>des histoires.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "Des poignets, des villes, des heures différentes. Voici ce qu'elles et ils en disent."
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Note globale",
+      "default": "4,9 / 5 — 128 avis vérifiés"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Avis",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Étoiles",
+          "min": 4,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Commentaire",
+          "default": "Une montre qui se porte vraiment, du matin au soir."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Auteur",
+          "default": "Salma B."
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "Ville",
+          "default": "Casablanca"
+        },
+        {
+          "type": "text",
+          "id": "product",
+          "label": "Montre",
+          "default": "Céleste 34"
+        },
+        {
+          "type": "text",
+          "id": "highlight",
+          "label": "Point fort",
+          "default": "Fini main · Livraison offerte"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Avis clients",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "Je cherchais une montre qui ne ressemble pas à celle de tout le monde. La Céleste est encore plus belle au poignet : le cadran nacré, le bracelet fin, tout est juste.",
+            "author": "Salma B.",
+            "city": "Casablanca",
+            "product": "Céleste 34",
+            "highlight": "Fini main · Livraison offerte"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "Le fini est d'un niveau qu'on voit rarement à ce prix. Livraison rapide à Casablanca, écrin magnifique, et un vrai suivi par WhatsApp.",
+            "author": "Yasmine E.",
+            "city": "Rabat",
+            "product": "Nocturne 36",
+            "highlight": "Suivi WhatsApp · Écrin offert"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "Une montre de femme qui assume d'être féminine sans être fragile. Je la porte tous les jours, elle va avec tout.",
+            "author": "Nadia K.",
+            "city": "Marrakech",
+            "product": "Aurelia 32",
+            "highlight": "Livraison rapide · Retours 30 jours"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 4,
+            "quote": "Quatre étoiles seulement parce que j'aurais aimé plus de couleurs de bracelet. Sinon, le service et la qualité sont impeccables.",
+            "author": "Lina A.",
+            "city": "Tanger",
+            "product": "Rouge 34",
+            "highlight": "Édition limitée · Garantie 5 ans"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,273 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Time House Watches — Édition 01",
+        "title_1": "L'HEURE",
+        "title_2": "EST À",
+        "title_em": "ELLE.",
+        "text": "Des montres mécaniques dessinées à Casablanca, assemblées en petites séries. Pour celles et ceux qui préfèrent leur propre rythme à celui des autres.",
+        "button_label": "Découvrir la collection",
+        "button_link": "/collections/all",
+        "link_label": "L'esprit Time House",
+        "link_url": "#maison",
+        "note": "Céleste 34 — or rose, nacre et acier",
+        "foot_left": "Faites défiler",
+        "foot_center": "Livraison offerte au Maroc",
+        "foot_right": "Paiement à la livraison"
+      }
+    },
+    "collection_tiles": {
+      "type": "collection-tiles",
+      "blocks": {
+        "femme": {
+          "type": "collection",
+          "settings": {
+            "variant": "light",
+            "eyebrow": "01 / Elle",
+            "title": "La Céleste",
+            "meta": "34 mm · or rose · nacre",
+            "cta_label": "Découvrir la collection",
+            "link": "/collections/all",
+            "alt": "La Céleste, montre femme Time House"
+          }
+        },
+        "homme": {
+          "type": "collection",
+          "settings": {
+            "variant": "dark",
+            "eyebrow": "02 / Lui",
+            "title": "La Nocturne",
+            "meta": "40 mm · acier · minuit",
+            "cta_label": "Découvrir la collection",
+            "link": "/collections/all",
+            "alt": "La Nocturne, montre homme Time House"
+          }
+        }
+      },
+      "block_order": [
+        "femme",
+        "homme"
+      ],
+      "settings": {
+        "label": "La collection",
+        "heading": "Deux écritures. <em>Une même heure.</em>",
+        "intro": "La Céleste pour elle, la Nocturne pour lui. Des proportions justes, des matières choisies et un mouvement automatique qui traverse les heures.",
+        "cta_label": "Voir toutes les montres",
+        "cta_link": "/collections/all"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all",
+        "label": "La sélection",
+        "heading": "Time House <em>Premium.</em>",
+        "intro": "Quatre pièces, quatre caractères. Livraison offerte et paiement à la livraison partout au Maroc.",
+        "note": "Édition limitée — 2026",
+        "cta_label": "Toute la collection",
+        "cta_link": "/collections/all",
+        "products_to_show": 4
+      }
+    },
+    "trust": {
+      "type": "trust",
+      "blocks": {
+        "t1": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "title": "Livraison gratuite",
+            "text": "Partout au Maroc, offerte et suivie."
+          }
+        },
+        "t2": {
+          "type": "trust",
+          "settings": {
+            "icon": "cash",
+            "title": "Paiement à la livraison",
+            "text": "Payez en espèces à la réception de votre montre."
+          }
+        },
+        "t3": {
+          "type": "trust",
+          "settings": {
+            "icon": "shield",
+            "title": "Garantie 2 ans",
+            "text": "Mouvement et finitions couverts pendant deux ans."
+          }
+        },
+        "t4": {
+          "type": "trust",
+          "settings": {
+            "icon": "headset",
+            "title": "Service client",
+            "text": "Une question ? Écrivez-nous sur WhatsApp, 7j/7."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "label": "La promesse Time House",
+        "heading": "Acheter <em>sereinement.</em>"
+      }
+    },
+    "hands": {
+      "type": "hands",
+      "blocks": {
+        "her": {
+          "type": "hand",
+          "settings": {
+            "eyebrow": "01 / Elle",
+            "title": "La Céleste, à 16 h 17.",
+            "meta": "34 mm · or rose · nacre",
+            "alt": "La Céleste portée au poignet"
+          }
+        },
+        "him": {
+          "type": "hand",
+          "settings": {
+            "eyebrow": "02 / Lui",
+            "title": "La Nocturne, à 21 h 52.",
+            "meta": "40 mm · acier · minuit",
+            "alt": "La Nocturne portée au poignet"
+          }
+        }
+      },
+      "block_order": [
+        "her",
+        "him"
+      ],
+      "settings": {
+        "label": "L'esprit Time House",
+        "heading": "Elle. <em>Lui.</em>",
+        "intro": "Une montre ne se termine pas dans un écrin. Elle se termine au poignet, à l'heure où la lumière change."
+      }
+    },
+    "reviews": {
+      "type": "reviews",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "Je cherchais une montre qui ne ressemble pas à celle de tout le monde. La Céleste est encore plus belle au poignet : le cadran nacré, le bracelet fin, tout est juste.",
+            "author": "Salma B.",
+            "city": "Casablanca",
+            "product": "Céleste 34",
+            "highlight": "Fini main · Livraison offerte"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "Le fini est d'un niveau qu'on voit rarement à ce prix. Livraison rapide à Casablanca, écrin magnifique, et un vrai suivi par WhatsApp.",
+            "author": "Yasmine E.",
+            "city": "Rabat",
+            "product": "Nocturne 36",
+            "highlight": "Suivi WhatsApp · Écrin offert"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "Une montre de femme qui assume d'être féminine sans être fragile. Je la porte tous les jours, elle va avec tout.",
+            "author": "Nadia K.",
+            "city": "Marrakech",
+            "product": "Aurelia 32",
+            "highlight": "Livraison rapide · Retours 30 jours"
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "rating": 4,
+            "quote": "Quatre étoiles seulement parce que j'aurais aimé plus de couleurs de bracelet. Sinon, le service et la qualité sont impeccables.",
+            "author": "Lina A.",
+            "city": "Tanger",
+            "product": "Rouge 34",
+            "highlight": "Édition limitée · Garantie 5 ans"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "label": "Avis clients",
+        "heading": "Des heures, <em>des histoires.</em>",
+        "intro": "Des poignets, des villes, des heures différentes. Voici ce qu'elles et ils en disent.",
+        "rating_text": "4,9 / 5 — 128 avis vérifiés"
+      }
+    },
+    "instagram": {
+      "type": "instagram",
+      "blocks": {
+        "i1": {
+          "type": "image",
+          "settings": {
+            "variant": "light",
+            "caption": "Céleste 34",
+            "alt": "La Céleste 34 sur Instagram"
+          }
+        },
+        "i2": {
+          "type": "image",
+          "settings": {
+            "variant": "dark",
+            "caption": "Nocturne 36",
+            "alt": "La Nocturne 36 sur Instagram"
+          }
+        },
+        "i3": {
+          "type": "image",
+          "settings": {
+            "variant": "rose",
+            "caption": "Aurelia 32",
+            "alt": "L'Aurelia 32 sur Instagram"
+          }
+        },
+        "i4": {
+          "type": "image",
+          "settings": {
+            "variant": "gold",
+            "caption": "Rouge 34",
+            "alt": "La Rouge 34 sur Instagram"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {
+        "label": "Instagram",
+        "heading": "@timehouse.casa",
+        "intro": "Coulisses de l'atelier, nouveautés et heures volées. Rejoignez la maison sur Instagram.",
+        "cta_label": "Suivre sur Instagram"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "collection_tiles",
+    "featured_collection",
+    "trust",
+    "hands",
+    "reviews",
+    "instagram"
+  ]
+}

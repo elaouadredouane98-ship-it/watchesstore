@@ -1,0 +1,43 @@
+<section class="hero-v2" id="top" {{ section.shopify_attributes }}>
+  <div class="hero-v2-glow" aria-hidden="true"></div>
+  <div class="hero-v2-inner">
+    <div class="hero-v2-copy">
+      <p class="label-v2 light" data-reveal>{{ section.settings.eyebrow }}</p>
+      <h1 data-reveal>
+        <span>{{ section.settings.title_1 }}</span>
+        <span>{{ section.settings.title_2 }} <em>{{ section.settings.title_em }}</em></span>
+      </h1>
+      <p class="hero-v2-text" data-reveal>{{ section.settings.text }}</p>
+      <div class="hero-v2-actions" data-reveal>
+        <a class="btn-v2 light" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }} <i>↗</i></a>
+        {% if section.settings.link_label != blank %}
+          <a class="link-v2 light" href="{{ section.settings.link_url | default: '#maison' }}">{{ section.settings.link_label }} <span>↓</span></a>
+        {% endif %}
+      </div>
+      <p class="hero-v2-note" data-reveal>{{ section.settings.note }}</p>
+    </div>
+
+    <div class="hero-v2-art" data-reveal>
+      <span class="hero-v2-orbit orbit-one" aria-hidden="true"></span>
+      <span class="hero-v2-orbit orbit-two" aria-hidden="true"></span>
+      <div class="hero-v2-edition">Édition 01 <span>/</span> Céleste 34</div>
+      {% if section.settings.image != blank %}
+        <div class="hero-v2-image">
+          {{ section.settings.image | image_url: width: 1400 | image_tag: class: 'hero-v2-photo', loading: 'eager', widths: '600, 900, 1200, 1400', sizes: '(min-width: 900px) 46vw, 92vw', alt: section.settings.image_alt }}
+          <span class="visual-stamp" aria-hidden="true"><img src="{{ 'time-house-logo.png' | asset_url }}" alt="" width="72" height="72"></span>
+        </div>
+      {% else %}
+        {% render 'watch-visual', variant: 'dark', class: 'hero-watch-visual', label: 'La Céleste 34, montre mécanique Time House' %}
+      {% endif %}
+      <div class="hero-v2-spec"><span>34 mm</span><span>Automatique</span><span>Or rose</span></div>
+    </div>
+  </div>
+  <div class="hero-v2-foot">
+    <span class="hero-v2-cue"><i></i>{{ section.settings.foot_left }}</span>
+    <span>{{ section.settings.foot_center }}</span>
+    <span>{{ section.settings.foot_right }}</span>
+  </div>
+</section>
+{% schema %}
+{"name":"Bannière d'accueil","tag":"section","class":"hero-v2-section","settings":[{"type":"text","id":"eyebrow","label":"Surtitre","default":"Time House Watches — Édition 01"},{"type":"text","id":"title_1","label":"Titre — ligne 1","default":"L'HEURE"},{"type":"text","id":"title_2","label":"Titre — ligne 2","default":"EST À"},{"type":"text","id":"title_em","label":"Titre — italique","default":"ELLE."},{"type":"textarea","id":"text","label":"Texte","default":"Des montres mécaniques dessinées à Casablanca, assemblées en petites séries. Pour celles et ceux qui préfèrent leur propre rythme à celui des autres."},{"type":"text","id":"button_label","label":"Bouton principal","default":"Découvrir la collection"},{"type":"url","id":"button_link","label":"Lien du bouton principal"},{"type":"text","id":"link_label","label":"Lien secondaire","default":"L'esprit Time House"},{"type":"url","id":"link_url","label":"Lien secondaire"},{"type":"text","id":"note","label":"Petite note","default":"Céleste 34 — or rose, nacre et acier"},{"type":"image_picker","id":"image","label":"Image de bannière (facultatif)"},{"type":"text","id":"image_alt","label":"Texte alternatif","default":"Une montre Time House portée au poignet"},{"type":"text","id":"foot_left","label":"Pied — gauche","default":"Faites défiler"},{"type":"text","id":"foot_center","label":"Pied — centre","default":"Livraison offerte au Maroc"},{"type":"text","id":"foot_right","label":"Pied — droite","default":"Paiement à la livraison"}],"presets":[{"name":"Bannière d'accueil"}]}
+{% endschema %}
